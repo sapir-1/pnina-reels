@@ -319,7 +319,7 @@ VIEWS.prefs = v => {
         <label>מראה<select name="theme"><option value="">לפי המכשיר</option><option value="light" ${st.settings.theme === 'light' ? 'selected' : ''}>בהיר</option><option value="dark" ${st.settings.theme === 'dark' ? 'selected' : ''}>כהה</option></select></label><button class="btn primary">לשמור</button></form>
       <form class="card form" id="fcl"><h3>חיבור לשרת הסטודיו</h3>
         <p class="muted">מצב: <b>${Cloud.on() ? (Cloud.status === 'err' ? 'השרת לא עונה (' + esc(Cloud.error) + ')' : 'מחובר ומסונכרן') : 'מצב הדגמה, הכל רק בדפדפן הזה'}</b>. החיבור שומר בקשות, פוסטים, מילות מפתח ולידים בשרת, ככה הפרסום האוטומטי עובד גם כשהאפליקציה סגורה.</p>
-        <label>קוד הסטודיו<input name="studioKey" dir="ltr" autocomplete="off" value="${esc(st.settings.studioKey)}" placeholder="pnina-…"></label>
+        <label>קוד הסטודיו<input name="studioKey" dir="ltr" autocomplete="off" value="${esc(st.settings.studioKey)}" inputmode="numeric" placeholder="••••••"></label>
         <div class="row wrap"><button class="btn primary">${Cloud.on() ? 'לעדכן' : 'להתחבר'}</button>${Cloud.on() ? '<button type="button" class="btn ghost" id="clOff">להתנתק</button>' : ''}</div></form>
       <form class="card form" id="fai"><h3>הסוכן</h3>
         <p class="muted">מצב: <b>${{ claude: 'מחובר ל-Claude דרך claude.ai', key: 'מחובר במפתח API', off: 'לא מחובר' }[AI.mode()]}</b>. בתוך claude.ai הוא משתמש ב-Claude שלך בלי מפתח. מחוץ לשם צריך מפתח API של Anthropic, שנשמר רק בדפדפן הזה.</p>

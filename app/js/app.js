@@ -133,7 +133,7 @@ function gate() {
       <img class="logo" src="${LOGO}" alt="הלוגו של פנינה">
       <h1>חדר העריכה</h1>
       <p>מכאן יוצאים הריילס של הסטודיו: שולחים צילום מהדרייב, מקבלים סרטון ערוך, והוא עולה לבד לאינסטגרם ולטיקטוק בשעה שבחרת.</p>
-      <label>קוד הסטודיו<input name="code" autocomplete="off" dir="ltr" placeholder="pnina-…" required></label>
+      <label>קוד הסטודיו<input name="code" autocomplete="off" dir="ltr" inputmode="numeric" placeholder="••••••" required></label>
       <p class="err" id="gateErr" role="alert"></p>
       <button class="btn rasp big">להיכנס</button>
       <button type="button" class="link-btn" id="gateDemo">להסתכל בלי קוד (מצב הדגמה)</button>
