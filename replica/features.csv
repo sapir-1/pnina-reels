@@ -1,0 +1,17 @@
+feature,area,priority,original,clone,notes
+17 תבניות עריכה (גזרות) עם תצוגה מתנגנת,kits,must,yes,yes,17 סגנונות שנכתבו מאפס ומצוירים בקנבס
+מה מביאים לכל גזרה,kits,must,yes,yes,
+גזרה משלך מריל שאהבת,kits,must,yes,yes,עורך ידני + מילוי לפי תיאור עם הסוכן
+סוכן שיחה שמנהל את התהליך,agent,must,yes,yes,Claude בתוך claude.ai או מפתח API; כלים אמיתיים
+7 שלבים מרעיון לסרטון,agent,must,yes,yes,+ שלב תזמון
+יוצרים מובילים בנישה,inspire,must,yes,partial,הזנה ידנית; אין גרידה של אינסטגרם
+ריילים בולטים עם מכפיל,inspire,must,yes,yes,מכפיל = צפיות / חציון היוצר
+תסריט הוק/גוף/קריאה לפעולה,scripts,must,yes,yes,מד אורך הוק, תבניות הוק, כתיבה עם הסוכן
+צילום,camera,must,yes,yes,מצלמה + טלפרומפטר + ספירה לאחור (לא בתוך תצוגת claude.ai)
+כתוביות מתוזמנות,render,must,yes,yes,אוטומטי מהטקסט, תזמון בהקשה, זיהוי דיבור בכרום
+רינדור על המחשב,render,must,yes,yes,קנבס + MediaRecorder, MP4 בכרום
+מסך ירוק,render,must,yes,yes,מפתח צבע בזמן אמת
+תזמון לאינסטגרם וטיקטוק,schedule,must,yes,partial,לוח + התראות + webhook; פרסום אמיתי דורש חיבור Meta/TikTok
+DM אוטומטי לפי מילת מפתח,dm,must,yes,partial,חוקים + סימולטור + לידים + CSV; שליחה אמיתית דורשת אפליקציית Meta
+מונים,home,should,yes,yes,
+רישיון / ניסיון $1 / כניסה במייל,billing,skip,yes,skip,לפי הדפוס בפרויקט: בלי תשלומים בתוך האפליקציה

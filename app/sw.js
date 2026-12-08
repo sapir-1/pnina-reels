@@ -1,0 +1,4 @@
+const C='pnina-reels-v2',F=['./','index.html','style.css','manifest.json','js/store.js','js/kits.js','js/render.js','js/ai.js','js/app.js','js/views.js','js/studio.js','js/requests.js','assets/pnina-logo.webp','assets/pnina-portrait.webp','assets/pnina-face.webp','assets/icon-192.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.location.origin))return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});
