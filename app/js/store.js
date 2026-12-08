@@ -184,11 +184,13 @@ function driveId(u) { const m = String(u || '').match(/(?:\/d\/|[?&]id=|\/folder
 function driveDirect(u) { const id = driveId(u); return id && !/\/folders\//.test(u) ? 'https://drive.google.com/uc?export=download&id=' + id : String(u || '').trim(); }
 function driveView(u) { const id = driveId(u); return id && !/\/folders\//.test(u) ? 'https://drive.google.com/file/d/' + id + '/view' : String(u || '').trim(); }
 
+// התהליך הקבוע: צילומים לתיקיית 'לעריכה', הסרטון הערוך חוזר לתיקיית 'מוכנים'
+const DRIVE_FOLDERS = { todo: 'https://drive.google.com/drive/folders/10JQq5MhjwmrnXI5hQ2K2jl71uEANO17p', ready: 'https://drive.google.com/drive/folders/1Rslph1lBHk8AeWpnhRA6LIfc8QwX_K9-' };
 const REQ_STEPS = [['new', 'נשלחה'], ['editing', 'בעריכה'], ['ready', 'מוכן לאישור'], ['scheduled', 'מתוזמן'], ['posted', 'פורסם']];
 function saveRequest(d) {
   let r = d.id && S.state.requests.find(x => x.id === d.id);
   if (r) Object.assign(r, d, { updated: Date.now() });
-  else { r = Object.assign({ id: uid('q'), status: 'new', created: Date.now(), updated: Date.now(), history: [] }, d); S.state.requests.unshift(r); }
+  else { r = Object.assign({ id: uid('q'), code: String(1000 + Math.floor(Math.random() * 9000)), status: 'new', created: Date.now(), updated: Date.now(), history: [] }, d); S.state.requests.unshift(r); }
   S.save(); Cloud.put('requests', r); return r;
 }
 function setRequestStatus(r, status, note = '') { r.status = status; (r.history = r.history || []).push({ at: Date.now(), status, note }); r.updated = Date.now(); S.save(); Cloud.put('requests', r); }
